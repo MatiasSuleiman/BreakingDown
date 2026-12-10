@@ -1,0 +1,330 @@
+Date/Time:       2026-12-10 16:07:33 
+Command line:    /home/matias/BreakingDown/src/.bees/bin/briefcase run linux appimage
+
+OS Release:      Linux 6.18.63-gentoo-dist-bin
+OS Version:      #1 SMP PREEMPT_DYNAMIC Tue Nov 10 20:10:30 -00 2026
+Architecture:    x86_64
+Platform:        Linux-6.18.63-gentoo-dist-bin-x86_64-12th_Gen_Intel-R-_Core-TM-_i5-1235U-with-glibc2.43
+
+Python exe:      /home/matias/BreakingDown/src/.bees/bin/python
+Python version:  3.14.10 (main, Nov  8 2026, 17:18:42) [GCC 16.2.1 20260926]
+Virtual env:     True
+Conda env:       False
+
+Briefcase:       0.3.25
+Target platform: linux
+Target format:   appimage
+
+Environment Variables:
+	ALACRITTY_LOG=/tmp/Alacritty-147922.log
+	ALACRITTY_SOCKET=/run/user/1000/Alacritty-:0-147922.sock
+	ALACRITTY_WINDOW_ID=18874371
+	COLORTERM=truecolor
+	CONFIG_PROTECT_MASK=/etc/sandbox.d /etc/fonts/fonts.conf /etc/gentoo-release /etc/dconf /etc/ca-certificates.conf
+	DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-I0hBSLOAsB,guid=7d04bc92dd6b1140f84334526b1af3fe
+	DISPLAY=:0
+	EDITOR=/bin/nano
+	GCC_SPECS=
+	GSETTINGS_BACKEND=dconf
+	HOME=/home/matias
+	HUSHLOGIN=FALSE
+	INFOPATH=/usr/share/gcc-data/x86_64-pc-linux-gnu/16/info:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.47/info:/usr/share/autoconf-2.73/info:/usr/share/automake-1.19/info:/usr/share/info
+	LANG=en_US.UTF-8
+	LESS=-R -M --shift 5
+	LESSOPEN=|lesspipe %s
+	LEX=flex
+	LOGNAME=matias
+	LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=01;05;37;41:mi=01;05;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=01;31:*.rar=01;31:*.rpm=01;31:*.rz=01;31:*.sar=01;31:*.swm=01;31:*.t7z=01;31:*.tar=01;31:*.taz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tgz=01;31:*.tlz=01;31:*.txz=01;31:*.tz=01;31:*.tzo=01;31:*.tzst=01;31:*.udeb=01;31:*.war=01;31:*.whl=01;31:*.wim=01;31:*.xz=01;31:*.z=01;31:*.zip=01;31:*.zoo=01;31:*.zst=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.jxl=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.cfg=00;32:*.conf=00;32:*.diff=00;32:*.doc=00;32:*.ini=00;32:*.log=00;32:*.patch=00;32:*.pdf=00;32:*.ps=00;32:*.tex=00;32:*.txt=00;32:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
+	MAIL=/var/mail/matias
+	MANPAGER=manpager
+	MANPATH=/usr/share/gcc-data/x86_64-pc-linux-gnu/16/man:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.47/man:/usr/local/share/man:/usr/share/man:/usr/lib/rust/man-bin-1.98.1:/usr/lib/llvm/22/share/man
+	MOTD_SHOWN=pam
+	NPM_CONFIG_GLOBALCONFIG=/etc/npm/npmrc
+	OLDPWD=/home/matias
+	PAGER=/usr/bin/less
+	PATH=/home/matias/BreakingDown/src/.bees/bin:/home/matias/.local/bin:/home/matias/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/bin:/usr/lib/llvm/22/bin
+	PS1=(.bees) \[\e[01;32m\]\u@\h\[\e[01;34m\] \w \$\[\e[00m\] 
+	PWD=/home/matias/BreakingDown/src
+	SHELL=/bin/bash
+	SHELL_SETS_TITLE=0
+	SHLVL=2
+	SSH_AGENT_PID=2277
+	SSH_AUTH_SOCK=/home/matias/.ssh/agent/s.5UIXYSg7Ow.local.2276.SSMuPvBq44
+	TERM=alacritty
+	USER=matias
+	VIRTUAL_ENV=/home/matias/BreakingDown/src/.bees
+	VIRTUAL_ENV_PROMPT=.bees
+	WINDOWID=18874371
+	WINDOWPATH=1
+	XAUTHORITY=/home/matias/.Xauthority
+	XDG_CONFIG_DIRS=/etc/xdg
+	XDG_DATA_DIRS=/home/matias/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+	XDG_RUNTIME_DIR=/run/user/1000
+	XDG_SEAT=seat0
+	XDG_SESSION_CLASS=user
+	XDG_SESSION_ID=2
+	XDG_SESSION_TYPE=tty
+	XDG_VTNR=1
+	_=/home/matias/BreakingDown/src/.bees/bin/briefcase
+
+pyproject.toml:
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breakingdown"
+version = "1.1.1"
+description = "Desktop app for Gmail search and breakdown spreadsheet export."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6>=6.8.1,<6.9",
+    "imap-tools>=1.5",
+    "openpyxl>=3.1",
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "briefcase==0.3.25",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+breakingdown = "breakingdown.app:main"
+
+[tool.setuptools]
+py-modules = [
+    "Breakdown",
+    "buscador_adapter",
+    "breakingdown_status",
+    "condicion",
+    "errores",
+    "google_oauth",
+    "gui",
+    "main",
+    "mostrador_de_condiciones",
+    "mostrador_de_mails",
+    "system_facade",
+    "ui_theme",
+    "ventana_de_login",
+]
+packages = ["breakingdown"]
+
+[tool.briefcase]
+project_name = "BreakingDown"
+bundle = "com.breakingdown"
+version = "1.1.1"
+url = "https://example.com/breakingdown"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+author = "BreakingDown"
+author_email = "dev@breakingdown.local"
+
+[tool.briefcase.app.breakingdown]
+formal_name = "BreakingDown"
+description = "Search Gmail mails and export breakdown Excel sheets."
+long_description = """Search Gmail, apply filters, and generate a breakdown spreadsheet for legal/operational reporting."""
+sources = [
+    "app_config",
+    "breakingdown",
+    "__init__.py",
+    "Breakdown.py",
+    "buscador_adapter.py",
+    "breakingdown_status.py",
+    "condicion.py",
+    "errores.py",
+    "google_oauth.py",
+    "gui.py",
+    "main.py",
+    "mostrador_de_condiciones.py",
+    "mostrador_de_mails.py",
+    "system_facade.py",
+    "ui_theme.py",
+    "ventana_de_login.py",
+]
+requires = [
+    "PyQt6>=6.8.1,<6.9",
+    "imap-tools>=1.5",
+    "openpyxl>=3.1",
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.2",
+]
+
+[tool.briefcase.app.breakingdown.macOS]
+universal_build = false
+
+[tool.briefcase.app.breakingdown.linux.appimage]
+manylinux = "manylinux_2_28"
+
+Briefcase Log:
+[16:07:32]                                                                                                                                                             config.py:666
+           *************************************************************************                                                                                   config.py:666
+           ** WARNING: License Definition for the Project is Deprecated           **                                                                                   config.py:666
+           *************************************************************************                                                                                   config.py:666
+                                                                                                                                                                       config.py:666
+               Briefcase now uses PEP 621 format for license definitions.                                                                                              config.py:666
+                                                                                                                                                                       config.py:666
+               Previously, the name of the license was assigned to the 'license'                                                                                       config.py:666
+               field in pyproject.toml. For PEP 621, the name of the license is                                                                                        config.py:666
+               assigned to 'license.text' or the name of the file containing the                                                                                       config.py:666
+               license is assigned to 'license.file'.                                                                                                                  config.py:666
+                                                                                                                                                                       config.py:666
+               The current configuration for the Project has a 'license' field                                                                                         config.py:666
+               that is specified as a string:                                                                                                                          config.py:666
+                                                                                                                                                                       config.py:666
+                   license = "LicenseRef-Proprietary"                                                                                                                  config.py:666
+                                                                                                                                                                       config.py:666
+               To use the PEP 621 format (and to remove this warning), specify that                                                                                    config.py:666
+               the LICENSE file contains the license for the Project:                                                                                                  config.py:666
+                                                                                                                                                                       config.py:666
+                   license.file = "LICENSE"                                                                                                                            config.py:666
+                                                                                                                                                                       config.py:666
+           *************************************************************************                                                                                   config.py:666
+           *************************************************************************                                                                                 appimage.py:111
+           ** WARNING: Use of AppImage is not recommended!                        **                                                                                 appimage.py:111
+           *************************************************************************                                                                                 appimage.py:111
+                                                                                                                                                                     appimage.py:111
+               Briefcase supports AppImage in a best-effort capacity. It has proven                                                                                  appimage.py:111
+               to be highly unreliable as a distribution platform. AppImages cannot                                                                                  appimage.py:111
+               use pre-compiled binary wheels, and has significant problems with                                                                                     appimage.py:111
+               most commonly used GUI toolkits (including GTK and PySide).                                                                                           appimage.py:111
+                                                                                                                                                                     appimage.py:111
+               Consider using system packages or Flatpak for Linux app                                                                                               appimage.py:111
+               distribution.                                                                                                                                         appimage.py:111
+                                                                                                                                                                     appimage.py:111
+           *************************************************************************                                                                                 appimage.py:111
+                                                                                                                                                                          run.py:243
+           [breakingdown] Starting app...                                                                                                                                 run.py:243
+                                                                                                                                                                   subprocess.py:838
+           >>> Running Command:                                                                                                                                    subprocess.py:838
+           >>>     /home/matias/BreakingDown/src/build/breakingdown/linux/appimage/BreakingDown-1.1.1-x86_64.AppImage                                              subprocess.py:838
+           >>> Working Directory:                                                                                                                                  subprocess.py:838
+           >>>     /home/matias                                                                                                                                    subprocess.py:838
+           ===========================================================================                                                                                    run.py:169
+           Traceback (most recent call last):                                                                                                                      subprocess.py:195
+             File "/tmp/.mount_BreakiBkhcfP/usr/app/main.py", line 5, in <module>                                                                                  subprocess.py:195
+               from src.exception_hook import ExceptionHook                                                                                                        subprocess.py:195
+           ModuleNotFoundError: No module named 'src'                                                                                                              subprocess.py:195
+                                                                                                                                                                   subprocess.py:195
+           During handling of the above exception, another exception occurred:                                                                                     subprocess.py:195
+                                                                                                                                                                   subprocess.py:195
+           Traceback (most recent call last):                                                                                                                      subprocess.py:195
+             File "<string>", line 1, in <module>                                                                                                                  subprocess.py:195
+               import runpy, sys; sys.path.pop(0); runpy.run_module('breakingdown', run_name='__main__', alter_sys=True)                                           subprocess.py:195
+                                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                           subprocess.py:195
+             File "<frozen runpy>", line 226, in run_module                                                                                                        subprocess.py:195
+             File "<frozen runpy>", line 98, in _run_module_code                                                                                                   subprocess.py:195
+             File "<frozen runpy>", line 88, in _run_code                                                                                                          subprocess.py:195
+             File "/tmp/.mount_BreakiBkhcfP/usr/app/breakingdown/__main__.py", line 3, in <module>                                                                 subprocess.py:195
+               from .app import main                                                                                                                               subprocess.py:195
+             File "/tmp/.mount_BreakiBkhcfP/usr/app/breakingdown/app.py", line 5, in <module>                                                                      subprocess.py:195
+               from main import Controlador_de_aplicacion                                                                                                          subprocess.py:195
+             File "/tmp/.mount_BreakiBkhcfP/usr/app/main.py", line 10, in <module>                                                                                 subprocess.py:195
+               from exception_hook import ExceptionHook                                                                                                            subprocess.py:195
+           ModuleNotFoundError: No module named 'exception_hook'                                                                                                   subprocess.py:195
+[16:07:33]                                                                                                                                                            __main__.py:42
+           Problem running app breakingdown.                                                                                                                          __main__.py:43
+           Saving log... started                                                                                                                                      console.py:438
+
+Main thread traceback:
+╭─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ────────────────────────────────────────────────────────────────────────╮
+│ /home/matias/BreakingDown/src/.bees/lib/python3.14/site-packages/briefcase/__main__.py:27 in main                                                                                │
+│                                                                                                                                                                                  │
+│   24 │   │   │   Path.cwd() / "pyproject.toml",                                                                                                                                  │
+│   25 │   │   │   overrides=overrides,                                                                                                                                            │
+│   26 │   │   )                                                                                                                                                                   │
+│ ❱ 27 │   │   command(**options)                                                                                                                                                  │
+│   28 │   except HelpText as e:                                                                                                                                                   │
+│   29 │   │   console.info()                                                                                                                                                      │
+│   30 │   │   console.info(str(e))                                                                                                                                                │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────────── locals ────────────────────────────────────────────────╮                                                                        │
+│ │       command = <briefcase.platforms.linux.appimage.LinuxAppImageRunCommand object at 0x7f09cb101a90> │                                                                        │
+│ │       console = <briefcase.console.Console object at 0x7f09cb1d7cb0>                                  │                                                                        │
+│ │             e = BriefcaseCommandError('Problem running app breakingdown.')                            │                                                                        │
+│ │ extra_cmdline = []                                                                                    │                                                                        │
+│ │       options = {                                                                                     │                                                                        │
+│ │                 │   'appname': None,                                                                  │                                                                        │
+│ │                 │   'update': False,                                                                  │                                                                        │
+│ │                 │   'update_requirements': False,                                                     │                                                                        │
+│ │                 │   'update_support': False,                                                          │                                                                        │
+│ │                 │   'update_stub': False,                                                             │                                                                        │
+│ │                 │   'update_resources': False,                                                        │                                                                        │
+│ │                 │   'no_update': False,                                                               │                                                                        │
+│ │                 │   'test_mode': False,                                                               │                                                                        │
+│ │                 │   'passthrough': []                                                                 │                                                                        │
+│ │                 }                                                                                     │                                                                        │
+│ │     overrides = {}                                                                                    │                                                                        │
+│ │        result = 200                                                                                   │                                                                        │
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                        │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/src/.bees/lib/python3.14/site-packages/briefcase/commands/run.py:333 in __call__                                                                       │
+│                                                                                                                                                                                  │
+│   330 │   │   │   │   "(apps defining 'external_package_path') cannot be run."                                                                                                   │
+│   331 │   │   │   )                                                                                                                                                              │
+│   332 │   │                                                                                                                                                                      │
+│ ❱ 333 │   │   state = self.run_app(                                                                                                                                              │
+│   334 │   │   │   app,                                                                                                                                                           │
+│   335 │   │   │   passthrough=[] if passthrough is None else passthrough,                                                                                                        │
+│   336 │   │   │   **full_options(state, options),                                                                                                                                │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────────────────────────── locals ────────────────────────────────────────────────────────────────╮                                        │
+│ │                 app = <com.breakingdown.breakingdown v1.1.1 AppConfig>                                                                │                                        │
+│ │             appname = None                                                                                                            │                                        │
+│ │           exec_file = PosixPath('/home/matias/BreakingDown/src/build/breakingdown/linux/appimage/BreakingDown-1.1.1-x86_64.AppImage') │                                        │
+│ │           no_update = False                                                                                                           │                                        │
+│ │             options = {}                                                                                                              │                                        │
+│ │         passthrough = []                                                                                                              │                                        │
+│ │                self = <briefcase.platforms.linux.appimage.LinuxAppImageRunCommand object at 0x7f09cb101a90>                           │                                        │
+│ │               state = None                                                                                                            │                                        │
+│ │       template_file = PosixPath('/home/matias/BreakingDown/src/build/breakingdown/linux/appimage')                                    │                                        │
+│ │           test_mode = False                                                                                                           │                                        │
+│ │              update = False                                                                                                           │                                        │
+│ │ update_requirements = False                                                                                                           │                                        │
+│ │    update_resources = False                                                                                                           │                                        │
+│ │         update_stub = False                                                                                                           │                                        │
+│ │      update_support = False                                                                                                           │                                        │
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                        │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/src/.bees/lib/python3.14/site-packages/briefcase/platforms/linux/appimage.py:408 in run_app                                                            │
+│                                                                                                                                                                                  │
+│   405 │   │   │   )                                                                                                                                                              │
+│   406 │   │   │                                                                                                                                                                  │
+│   407 │   │   │   # Start streaming logs for the app.                                                                                                                            │
+│ ❱ 408 │   │   │   self._stream_app_logs(                                                                                                                                         │
+│   409 │   │   │   │   app,                                                                                                                                                       │
+│   410 │   │   │   │   popen=app_popen,                                                                                                                                           │
+│   411 │   │   │   │   clean_output=False,                                                                                                                                        │
+│                                                                                                                                                                                  │
+│ ╭────────────────────────────────────────────── locals ───────────────────────────────────────────────╮                                                                          │
+│ │         app = <com.breakingdown.breakingdown v1.1.1 AppConfig>                                      │                                                                          │
+│ │   app_popen = <Popen: returncode: 1 args: ['/home/matias/BreakingDown/src/build/breakingdo...>      │                                                                          │
+│ │      kwargs = {}                                                                                    │                                                                          │
+│ │ passthrough = []                                                                                    │                                                                          │
+│ │        self = <briefcase.platforms.linux.appimage.LinuxAppImageRunCommand object at 0x7f09cb101a90> │                                                                          │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                          │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/src/.bees/lib/python3.14/site-packages/briefcase/commands/run.py:200 in _stream_app_logs                                                               │
+│                                                                                                                                                                                  │
+│   197 │   │   │   │   # If we're monitoring an actual app (not just a log stream),                                                                                               │
+│   198 │   │   │   │   # and the app didn't exit cleanly, surface the error to the user.                                                                                          │
+│   199 │   │   │   │   if popen.poll() != 0:                                                                                                                                      │
+│ ❱ 200 │   │   │   │   │   raise BriefcaseCommandError(f"Problem running app {app.app_name}.")                                                                                    │
+│   201 │   │                                                                                                                                                                      │
+│   202 │   │   except KeyboardInterrupt:                                                                                                                                          │
+│   203 │   │   │   pass  # Catch CTRL-C to exit normally                                                                                                                          │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────────── locals ───────────────────────────────────────────────╮                                                                         │
+│ │          app = <com.breakingdown.breakingdown v1.1.1 AppConfig>                                      │                                                                         │
+│ │ clean_filter = None                                                                                  │                                                                         │
+│ │ clean_output = False                                                                                 │                                                                         │
+│ │   log_filter = <briefcase.commands.run.LogFilter object at 0x7f09cb03cc20>                           │                                                                         │
+│ │   log_stream = False                                                                                 │                                                                         │
+│ │        popen = <Popen: returncode: 1 args: ['/home/matias/BreakingDown/src/build/breakingdo...>      │                                                                         │
+│ │         self = <briefcase.platforms.linux.appimage.LinuxAppImageRunCommand object at 0x7f09cb101a90> │                                                                         │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+BriefcaseCommandError: Problem running app breakingdown.

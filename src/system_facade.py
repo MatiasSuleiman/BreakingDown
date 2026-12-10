@@ -44,6 +44,22 @@ class System_Facade:
         self.buscador = buscador_por_asunto
         self.condiciones = []
 
+    def reemplazar_mails_del_breakdown(self, mails, descripciones=None, minutos=None):
+        self.mails_del_breakdown = list(mails)
+        self.descripcion_por_mail = {
+            mail: (descripciones or {}).get(str(getattr(mail, "uid", "")), "")
+            for mail in self.mails_del_breakdown
+        }
+        self.minutos_por_mail = {
+            mail: int((minutos or {}).get(str(getattr(mail, "uid", "")), 0) or 0)
+            for mail in self.mails_del_breakdown
+        }
+        keys = {str(getattr(mail, "uid", "")) for mail in self.mails_del_breakdown}
+        self.mails_encontrados = [
+            mail for mail in self.mails_encontrados
+            if str(getattr(mail, "uid", "")) not in keys
+        ]
+
     def buscar_de_a_partes_por_asunto(self, asunto):
         return self.buscador_por_asunto.encontrar_de_a_partes_por_asunto(asunto, self.condiciones)
 

@@ -2,15 +2,20 @@ import sys
 from PyQt6.QtWidgets import QApplication
 
 try:
+    from src.exception_hook import ExceptionHook
     from src.gui import Gui
     from src.ventana_de_login import Ventana_de_login
+    from src.breakingdown_status import RunningMarker
 except ModuleNotFoundError:
+    from exception_hook import ExceptionHook
     from gui import Gui
     from ventana_de_login import Ventana_de_login
+    from breakingdown_status import RunningMarker
 
 
 class Controlador_de_aplicacion:
-    def __init__(self):
+    def __init__(self, recovery_pending=False):
+        self.recovery_pending = recovery_pending
         self.mostrar_login()
 
     def mostrar_login(self):
@@ -20,7 +25,11 @@ class Controlador_de_aplicacion:
 
     def al_iniciar_sesion_exitoso(self, sistema):
         interfaz_anterior = self.interfaz_principal
-        self.interfaz_principal = Gui(sistema, al_volver_al_login=self.volver_al_login)
+        opciones = {"al_volver_al_login": self.volver_al_login}
+        if self.recovery_pending:
+            opciones["recovery_pending"] = True
+        self.interfaz_principal = Gui(sistema, **opciones)
+        self.recovery_pending = False
         interfaz_anterior.ventana.close()
 
     def volver_al_login(self):
@@ -31,7 +40,12 @@ class Controlador_de_aplicacion:
 
 def main():
     aplicacion = QApplication(sys.argv)
-    controlador_de_aplicacion = Controlador_de_aplicacion()
+    aplicacion.exception_hook = ExceptionHook(aplicacion)
+    aplicacion.exception_hook.install()
+    marker = RunningMarker()
+    recovery_pending = marker.start()
+    aplicacion.aboutToQuit.connect(marker.stop)
+    controlador_de_aplicacion = Controlador_de_aplicacion(recovery_pending)
     sys.exit(aplicacion.exec())
 
 

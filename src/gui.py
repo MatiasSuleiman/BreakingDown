@@ -23,6 +23,7 @@ from PyQt6.QtWidgets import (
 try:
     from src.mostrador_de_condiciones import Mostrador_de_condiciones
     from src.mostrador_de_mails import Mostrador_de_mails_buscados, Mostrador_de_mails_del_break
+    from src.breakingdown_status import BreakdownStatusSaver, mail_to_record, record_to_mail
     from src.ui_theme import (
         aplicar_rol_de_boton,
         aplicar_tema_compartido,
@@ -34,6 +35,7 @@ try:
 except ModuleNotFoundError:
     from mostrador_de_condiciones import Mostrador_de_condiciones
     from mostrador_de_mails import Mostrador_de_mails_buscados, Mostrador_de_mails_del_break
+    from breakingdown_status import BreakdownStatusSaver, mail_to_record, record_to_mail
     from ui_theme import (
         aplicar_rol_de_boton,
         aplicar_tema_compartido,
@@ -130,8 +132,11 @@ class Gui:
     TEXTO_ORDEN_MENOS_RECIENTES = "Ordenar por menos recientes ▾"
     TEXTO_SELECTOR_DE_ZOOM = "Zoom"
 
-    def __init__(self, sistema, al_volver_al_login=None):
+    def __init__(self, sistema, al_volver_al_login=None, recovery_pending=False):
         self.sistema = sistema
+        self.status_saver = BreakdownStatusSaver()
+        self.recovery_pending = recovery_pending
+        self.restaurar_estado_guardado()
         self.al_volver_al_login = al_volver_al_login
         self.busqueda_en_curso = False
         self.batchers_de_busqueda = {}
@@ -355,6 +360,17 @@ class Gui:
         self.boton_de_crear_break.clicked.connect(self.crear_breakdown)
         fila_inferior.addWidget(self.boton_de_crear_break)
 
+        self.boton_de_guardar_break = QPushButton("Guardar Breakdown", self.area_de_contenido)
+        aplicar_rol_de_boton(self.boton_de_guardar_break, "secondary")
+        self.boton_de_guardar_break.clicked.connect(self.guardar_breakdown_json)
+        fila_inferior.addWidget(self.boton_de_guardar_break)
+        self.boton_de_cargar_break = QPushButton("Cargar Breakdown", self.area_de_contenido)
+        aplicar_rol_de_boton(self.boton_de_cargar_break, "secondary")
+        self.boton_de_cargar_break.clicked.connect(self.cargar_breakdown_json)
+        fila_inferior.addWidget(self.boton_de_cargar_break)
+
+        self.mostrador_de_mails_del_break.mostrar(self.sistema.mails_del_breakdown)
+        self.programar_pregunta_de_recuperacion()
         self.seleccionar_recibidos()
         self.ventana.show()
 
@@ -538,6 +554,8 @@ class Gui:
         mails_actualizados_a_asunto = []
         for mail in mails:
             clave = self.clave_de_mail(mail)
+            if clave in self.claves_de_mails_agregados():
+                continue
             if clave in self.mails_encontrados_por_asunto:
                 continue
 
@@ -556,6 +574,8 @@ class Gui:
         mails_nuevos = []
         for mail in mails:
             clave = self.clave_de_mail(mail)
+            if clave in self.claves_de_mails_agregados():
+                continue
             if clave in self.mails_encontrados_por_asunto or clave in self.mails_encontrados_por_cuerpo:
                 continue
 
@@ -685,18 +705,79 @@ class Gui:
 
     def cambiar_descripcion_de(self, mail, descripcion):
         self.sistema.cambiar_descripcion_de(mail, descripcion)
+        self.guardar_estado_actual()
 
     def ver_descripcion_de(self, mail):
         return self.sistema.ver_descripcion_de(mail)
 
     def cambiar_minutos_de(self, mail, minutos):
         self.sistema.cambiar_minutos_de(mail, minutos)
+        self.guardar_estado_actual()
+
+    def claves_de_mails_agregados(self):
+        return {self.clave_de_mail(mail) for mail in self.sistema.mails_del_breakdown}
+
+    def registros_actuales(self):
+        return [mail_to_record(mail, self.sistema.ver_descripcion_de(mail),
+                               self.sistema.ver_minutos_de(mail))
+                for mail in self.sistema.mails_del_breakdown]
+
+    def guardar_estado_actual(self):
+        self.status_saver.save_records(self.registros_actuales())
+
+    def restaurar_estado_guardado(self, records=None):
+        records = self.status_saver.load_records() if records is None else records
+        mails = [record_to_mail(record) for record in records]
+        descripciones = {str(record.get("uid", "")): record.get("description", "") for record in records}
+        minutos = {str(record.get("uid", "")): record.get("minutes", 0) for record in records}
+        if hasattr(self.sistema, "reemplazar_mails_del_breakdown"):
+            self.sistema.reemplazar_mails_del_breakdown(mails, descripciones, minutos)
+        elif records:
+            self.sistema.mails_del_breakdown = mails
+
+    def programar_pregunta_de_recuperacion(self):
+        if self.recovery_pending:
+            QTimer.singleShot(0, self.preguntar_recuperacion)
+
+    def preguntar_recuperacion(self):
+        if QMessageBox.question(self.ventana, "Recuperar Breakdown",
+                                "La aplicacion se cerro inesperadamente. ¿Desea recuperar un Breakdown guardado?") == QMessageBox.StandardButton.Yes:
+            self.cargar_breakdown_json()
+
+    def guardar_breakdown_json(self):
+        default = str(self.status_saver.directory)
+        path, _ = QFileDialog.getSaveFileName(self.ventana, "Guardar Breakdown", default,
+                                               "JSON files (*.json)")
+        if not path:
+            return
+        if not path.lower().endswith(".json"):
+            path += ".json"
+        records = self.registros_actuales()
+        self.escribir_json_manual(path, records)
+
+    @staticmethod
+    def escribir_json_manual(path, records):
+        import json
+        with open(path, "w", encoding="utf-8") as archivo:
+            json.dump({"mostrador_de_agregados": records}, archivo, ensure_ascii=False, indent=2)
+
+    def cargar_breakdown_json(self):
+        path, _ = QFileDialog.getOpenFileName(self.ventana, "Cargar Breakdown",
+                                              str(self.status_saver.directory), "JSON files (*.json)")
+        if not path:
+            return
+        records = self.status_saver.load_records(path)
+        self.restaurar_estado_guardado(records)
+        self.mostrador_de_mails_del_break.mostrar(self.sistema.mails_del_breakdown)
+        self.mostrador_de_mails_encontrados.mostrar(self.sistema.ver_todos_los_mails_encontrados())
+        self.guardar_estado_actual()
 
     def ver_minutos_de(self, mail):
         return self.sistema.ver_minutos_de(mail)
 
     def agregar_mail(self, mail):
         self.sistema.agregar_mail_encontrado(mail)
+        self.guardar_estado_actual()
         self.mostrador_de_mails_del_break.mostrar(
             self.sistema.mails_del_breakdown,
             self.mail_fue_encontrado_por_asunto,
@@ -710,6 +791,7 @@ class Gui:
 
     def agregar_todos_los_mails(self):
         self.sistema.agregar_todos_los_mails_encontrados()
+        self.guardar_estado_actual()
         self.mostrador_de_mails_del_break.mostrar(
             self.sistema.mails_del_breakdown,
             self.mail_fue_encontrado_por_asunto,
@@ -722,6 +804,7 @@ class Gui:
 
     def quitar_mail(self, mail):
         self.sistema.quitar_mail_del_breakdown(mail)
+        self.guardar_estado_actual()
         self.mostrador_de_mails_del_break.mostrar(
             self.sistema.mails_del_breakdown,
             self.mail_fue_encontrado_por_asunto,

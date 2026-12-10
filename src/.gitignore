@@ -10,3 +10,4 @@ google_oauth_token.json
 app_config/google_client_secret.json
 app_config/client_secret_*.json
 app_config/google_oauth_token.json
+.bees/

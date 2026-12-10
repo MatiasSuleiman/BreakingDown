@@ -1,0 +1,597 @@
+Date/Time:       2026-12-10 15:09:54 
+Command line:    /home/matias/BreakingDown/.bees/bin/briefcase package
+
+OS Release:      Linux 6.18.63-gentoo-dist-bin
+OS Version:      #1 SMP PREEMPT_DYNAMIC Tue Nov 10 20:10:30 -00 2026
+Architecture:    x86_64
+Platform:        Linux-6.18.63-gentoo-dist-bin-x86_64-12th_Gen_Intel-R-_Core-TM-_i5-1235U-with-glibc2.43
+
+Python exe:      /home/matias/BreakingDown/.bees/bin/python
+Python version:  3.14.10 (main, Nov  8 2026, 17:18:42) [GCC 16.2.1 20260926]
+Virtual env:     True
+Conda env:       False
+
+Briefcase:       0.4.8
+Target platform: linux
+Target format:   system
+
+Environment Variables:
+	ALACRITTY_LOG=/tmp/Alacritty-2950.log
+	ALACRITTY_SOCKET=/run/user/1000/Alacritty-:0-2950.sock
+	ALACRITTY_WINDOW_ID=18874371
+	COLORTERM=truecolor
+	CONFIG_PROTECT_MASK=/etc/sandbox.d /etc/fonts/fonts.conf /etc/gentoo-release /etc/dconf /etc/ca-certificates.conf
+	DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-y1xrDqsauu,guid=887d848b21202d31bf1f14376b1ada19
+	DISPLAY=:0
+	EDITOR=/bin/nano
+	GCC_SPECS=
+	GSETTINGS_BACKEND=dconf
+	HOME=/home/matias
+	HUSHLOGIN=FALSE
+	INFOPATH=/usr/share/gcc-data/x86_64-pc-linux-gnu/16/info:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.47/info:/usr/share/autoconf-2.73/info:/usr/share/automake-1.19/info:/usr/share/info
+	LANG=en_US.UTF-8
+	LESS=-R -M --shift 5
+	LESSOPEN=|lesspipe %s
+	LEX=flex
+	LOGNAME=matias
+	LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=01;05;37;41:mi=01;05;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=01;31:*.rar=01;31:*.rpm=01;31:*.rz=01;31:*.sar=01;31:*.swm=01;31:*.t7z=01;31:*.tar=01;31:*.taz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tgz=01;31:*.tlz=01;31:*.txz=01;31:*.tz=01;31:*.tzo=01;31:*.tzst=01;31:*.udeb=01;31:*.war=01;31:*.whl=01;31:*.wim=01;31:*.xz=01;31:*.z=01;31:*.zip=01;31:*.zoo=01;31:*.zst=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.jxl=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.cfg=00;32:*.conf=00;32:*.diff=00;32:*.doc=00;32:*.ini=00;32:*.log=00;32:*.patch=00;32:*.pdf=00;32:*.ps=00;32:*.tex=00;32:*.txt=00;32:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
+	MAIL=/var/mail/matias
+	MANPAGER=manpager
+	MANPATH=/usr/share/gcc-data/x86_64-pc-linux-gnu/16/man:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.47/man:/usr/local/share/man:/usr/share/man:/usr/lib/rust/man-bin-1.98.1:/usr/lib/llvm/22/share/man
+	MOTD_SHOWN=pam
+	NPM_CONFIG_GLOBALCONFIG=/etc/npm/npmrc
+	OLDPWD=/home/matias/BreakingDown
+	PAGER=/usr/bin/less
+	PATH=/home/matias/BreakingDown/.bees/bin:/home/matias/.local/bin:/home/matias/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/bin:/usr/lib/llvm/22/bin
+	PS1=(.bees) \[\e[01;32m\]\u@\h\[\e[01;34m\] \w \$\[\e[00m\] 
+	PWD=/home/matias/BreakingDown/src
+	SHELL=/bin/bash
+	SHELL_SETS_TITLE=0
+	SHLVL=2
+	SSH_AGENT_PID=2277
+	SSH_AUTH_SOCK=/home/matias/.ssh/agent/s.5UIXYSg7Ow.local.2276.SSMuPvBq44
+	TERM=alacritty
+	USER=matias
+	VIRTUAL_ENV=/home/matias/BreakingDown/.bees
+	VIRTUAL_ENV_PROMPT=.bees
+	WINDOWID=18874371
+	WINDOWPATH=1
+	XAUTHORITY=/home/matias/.Xauthority
+	XDG_CONFIG_DIRS=/etc/xdg
+	XDG_DATA_DIRS=/home/matias/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+	XDG_RUNTIME_DIR=/run/user/1000
+	XDG_SEAT=seat0
+	XDG_SESSION_CLASS=user
+	XDG_SESSION_ID=1
+	XDG_SESSION_TYPE=tty
+	XDG_VTNR=1
+	_=/home/matias/BreakingDown/.bees/bin/briefcase
+
+pyproject.toml:
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breakingdown"
+version = "1.1.1"
+description = "Desktop app for Gmail search and breakdown spreadsheet export."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6>=6.6",
+    "imap-tools>=1.5",
+    "openpyxl>=3.1",
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "briefcase==0.3.25",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+breakingdown = "breakingdown.app:main"
+
+[tool.setuptools]
+py-modules = [
+    "Breakdown",
+    "buscador_adapter",
+    "breakingdown_status",
+    "condicion",
+    "errores",
+    "google_oauth",
+    "gui",
+    "main",
+    "mostrador_de_condiciones",
+    "mostrador_de_mails",
+    "system_facade",
+    "ui_theme",
+    "ventana_de_login",
+]
+packages = ["breakingdown"]
+
+[tool.briefcase]
+project_name = "BreakingDown"
+bundle = "com.breakingdown"
+version = "1.1.1"
+url = "https://example.com/breakingdown"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+author = "BreakingDown"
+author_email = "dev@breakingdown.local"
+
+[tool.briefcase.app.breakingdown]
+formal_name = "BreakingDown"
+description = "Search Gmail mails and export breakdown Excel sheets."
+long_description = """Search Gmail, apply filters, and generate a breakdown spreadsheet for legal/operational reporting."""
+sources = [
+    "app_config",
+    "breakingdown",
+    "__init__.py",
+    "Breakdown.py",
+    "buscador_adapter.py",
+    "breakingdown_status.py",
+    "condicion.py",
+    "errores.py",
+    "google_oauth.py",
+    "gui.py",
+    "main.py",
+    "mostrador_de_condiciones.py",
+    "mostrador_de_mails.py",
+    "system_facade.py",
+    "ui_theme.py",
+    "ventana_de_login.py",
+]
+requires = [
+    "PyQt6>=6.6",
+    "imap-tools>=1.5",
+    "openpyxl>=3.1",
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.2",
+]
+
+[tool.briefcase.app.breakingdown.macOS]
+universal_build = false
+
+Briefcase Log:
+[15:09:42]                                                                                                                                                            console.py:367
+           ********************************************************************************                                                                           console.py:367
+           **                  WARNING: Deprecated author configuration                  **                                                                           console.py:367
+           ********************************************************************************                                                                           console.py:367
+                                                                                                                                                                      console.py:367
+             The `author` and `author_email` settings have been deprecated in favour of a                                                                             console.py:367
+             PEP 621 formatted `authors` setting.                                                                                                                     console.py:367
+                                                                                                                                                                      console.py:367
+             Update your configuration to use `authors`:                                                                                                              console.py:367
+                                                                                                                                                                      console.py:367
+                 authors = [                                                                                                                                          console.py:367
+                     {name = "BreakingDown", email = "dev@breakingdown.local"},                                                                                       console.py:367
+                 ]                                                                                                                                                    console.py:367
+                                                                                                                                                                      console.py:367
+             See https://briefcase.beeware.org/en/latest/reference/configuration/#authors                                                                             console.py:367
+                                                                                                                                                                      console.py:367
+           ********************************************************************************                                                                           console.py:367
+                                                                                                                                                                       system.py:224
+           [breakingdown] Finalizing application configuration...                                                                                                      system.py:224
+           Targeting gentoo:2 (Vendor base None)                                                                                                                       system.py:236
+           Targeting glibc 2.43                                                                                                                                        system.py:272
+           Targeting Python3.14                                                                                                                                        system.py:276
+                                                                                                                                                                       create.py:990
+           [breakingdown] Generating application template...                                                                                                           create.py:990
+           Using app template: https://github.com/beeware/briefcase-linux-system-template.git, branch v0.4.8                                                            base.py:1511
+           Cloning template 'https://github.com/beeware/briefcase-linux-system-template.git'...                                                                         base.py:1308
+[15:09:44] Using existing template (sha 99f4388496f0defeb75ec7ca3713fc1c8a625a53, updated Mon Dec  7 15:04:03 2026)                                                     base.py:1379
+[15:09:45]                                                                                                                                                         subprocess.py:845
+           >>> Running Command:                                                                                                                                    subprocess.py:845
+           >>>     /usr/bin/python3 -c 'import sys; print(sys.version)'                                                                                            subprocess.py:845
+           >>> Working Directory:                                                                                                                                  subprocess.py:845
+           >>>     /home/matias/BreakingDown/src                                                                                                                   subprocess.py:845
+           >>> Command Output:                                                                                                                                     subprocess.py:845
+           >>>     3.14.10 (main, Nov  8 2026, 17:18:42) [GCC 16.2.1 20260926]                                                                                     subprocess.py:845
+           >>> Return code: 0                                                                                                                                      subprocess.py:845
+                                                                                                                                                                   subprocess.py:845
+                                                                                                                                                                      console.py:367
+           ********************************************************************************                                                                           console.py:367
+           **                   WARNING: Can't verify system packages                    **                                                                           console.py:367
+           ********************************************************************************                                                                           console.py:367
+                                                                                                                                                                      console.py:367
+             Briefcase doesn't know how to verify the installation of system packages on                                                                              console.py:367
+             your Linux distribution. If you have any problems building this app, ensure                                                                              console.py:367
+             that the packages listed in the app's `system_requires` setting have been                                                                                console.py:367
+             installed.                                                                                                                                               console.py:367
+                                                                                                                                                                      console.py:367
+           ********************************************************************************                                                                           console.py:367
+                                                                                                                                                                      create.py:1019
+           [breakingdown] Installing support package...                                                                                                               create.py:1019
+           No support package required.                                                                                                                                create.py:360
+                                                                                                                                                                      create.py:1022
+           [breakingdown] Creating app environment...                                                                                                                 create.py:1022
+           Creating virtual environment (venv-linux-x86_64)... started                                                                                                    venv.py:42
+                                                                                                                                                                   subprocess.py:845
+           >>> Running Command:                                                                                                                                    subprocess.py:845
+           >>>     /home/matias/BreakingDown/.bees/bin/python -m venv --without-pip /home/matias/BreakingDown/src/.briefcase/breakingdown/venv-linux-x86_64        subprocess.py:845
+           >>> Working Directory:                                                                                                                                  subprocess.py:845
+           >>>     /home/matias/BreakingDown/src                                                                                                                   subprocess.py:845
+           >>> Return code: 0                                                                                                                                      subprocess.py:845
+                                                                                                                                                                   subprocess.py:845
+           Creating virtual environment (venv-linux-x86_64)... done                                                                                                       venv.py:42
+                                                                                                                                                                      create.py:1039
+           [breakingdown] Installing application code...                                                                                                              create.py:1039
+           Installing app_config... started                                                                                                                            create.py:776
+           Installing app_config... done                                                                                                                               create.py:776
+           Installing breakingdown... started                                                                                                                          create.py:776
+           Installing breakingdown... done                                                                                                                             create.py:776
+           Installing __init__.py... started                                                                                                                           create.py:776
+           Installing __init__.py... done                                                                                                                              create.py:776
+           Installing Breakdown.py... started                                                                                                                          create.py:776
+           Installing Breakdown.py... done                                                                                                                             create.py:776
+           Installing buscador_adapter.py... started                                                                                                                   create.py:776
+           Installing buscador_adapter.py... done                                                                                                                      create.py:776
+           Installing breakingdown_status.py... started                                                                                                                create.py:776
+           Installing breakingdown_status.py... done                                                                                                                   create.py:776
+           Installing condicion.py... started                                                                                                                          create.py:776
+           Installing condicion.py... done                                                                                                                             create.py:776
+           Installing errores.py... started                                                                                                                            create.py:776
+           Installing errores.py... done                                                                                                                               create.py:776
+           Installing google_oauth.py... started                                                                                                                       create.py:776
+           Installing google_oauth.py... done                                                                                                                          create.py:776
+           Installing gui.py... started                                                                                                                                create.py:776
+           Installing gui.py... done                                                                                                                                   create.py:776
+           Installing main.py... started                                                                                                                               create.py:776
+           Installing main.py... done                                                                                                                                  create.py:776
+           Installing mostrador_de_condiciones.py... started                                                                                                           create.py:776
+           Installing mostrador_de_condiciones.py... done                                                                                                              create.py:776
+           Installing mostrador_de_mails.py... started                                                                                                                 create.py:776
+           Installing mostrador_de_mails.py... done                                                                                                                    create.py:776
+           Installing system_facade.py... started                                                                                                                      create.py:776
+           Installing system_facade.py... done                                                                                                                         create.py:776
+           Installing ui_theme.py... started                                                                                                                           create.py:776
+           Installing ui_theme.py... done                                                                                                                              create.py:776
+           Installing ventana_de_login.py... started                                                                                                                   create.py:776
+           Installing ventana_de_login.py... done                                                                                                                      create.py:776
+                                                                                                                                                                      create.py:1042
+           [breakingdown] Installing requirements...                                                                                                                  create.py:1042
+           Installing app requirements... started                                                                                                                      create.py:694
+                                                                                                                                                                   subprocess.py:845
+           >>> Running Command:                                                                                                                                    subprocess.py:845
+           >>>     /home/matias/BreakingDown/.bees/bin/python -u -X utf8 -m pip --python                                                                           subprocess.py:845
+           /home/matias/BreakingDown/src/.briefcase/breakingdown/venv-linux-x86_64/bin/python install --disable-pip-version-check --no-user --upgrade                               
+           --target=/home/matias/BreakingDown/src/build/breakingdown/gentoo/2/breakingdown-1.1.1/usr/lib/breakingdown/app_packages 'PyQt6>=6.6' 'imap-tools>=1.5'                   
+           'openpyxl>=3.1' 'google-auth>=2.0' 'google-auth-oauthlib>=1.2' 'PyQt6>=6.6' 'imap-tools>=1.5' 'openpyxl>=3.1' 'google-auth>=2.0'                                         
+           'google-auth-oauthlib>=1.2'                                                                                                                                              
+           >>> Working Directory:                                                                                                                                  subprocess.py:845
+           >>>     /home/matias/BreakingDown/src                                                                                                                   subprocess.py:845
+[15:09:46] Collecting PyQt6>=6.6                                                                                                                                   subprocess.py:196
+             Downloading pyqt6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl.metadata (2.1 kB)                                                                       subprocess.py:196
+           Collecting imap-tools>=1.5                                                                                                                              subprocess.py:196
+             Downloading imap_tools-1.17.2-py3-none-any.whl.metadata (25 kB)                                                                                       subprocess.py:196
+           Collecting openpyxl>=3.1                                                                                                                                subprocess.py:196
+             Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)                                                                                     subprocess.py:196
+[15:09:47] Collecting google-auth>=2.0                                                                                                                             subprocess.py:196
+             Downloading google_auth-2.63.4-py3-none-any.whl.metadata (6.0 kB)                                                                                     subprocess.py:196
+           Collecting google-auth-oauthlib>=1.2                                                                                                                    subprocess.py:196
+             Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl.metadata (2.6 kB)                                                                             subprocess.py:196
+           Collecting PyQt6-sip<14,>=13.13 (from PyQt6>=6.6)                                                                                                       subprocess.py:196
+             Downloading pyqt6_sip-13.13.1-cp314-cp314-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (495 bytes)                                             subprocess.py:196
+           Collecting PyQt6-Qt6<6.13.0,>=6.12.0 (from PyQt6>=6.6)                                                                                                  subprocess.py:196
+             Downloading pyqt6_qt6-6.12.1-py3-none-manylinux_2_34_x86_64.whl.metadata (535 bytes)                                                                  subprocess.py:196
+           Collecting et-xmlfile (from openpyxl>=3.1)                                                                                                              subprocess.py:196
+             Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)                                                                                       subprocess.py:196
+           Collecting pyasn1-modules>=0.2.1 (from google-auth>=2.0)                                                                                                subprocess.py:196
+             Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)                                                                                   subprocess.py:196
+           Collecting cryptography>=41.0.5 (from google-auth>=2.0)                                                                                                 subprocess.py:196
+             Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)                                                                subprocess.py:196
+           Collecting requests-oauthlib>=0.7.0 (from google-auth-oauthlib>=1.2)                                                                                    subprocess.py:196
+             Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)                                                                             subprocess.py:196
+[15:09:48] Collecting cffi>=2.0.0 (from cryptography>=41.0.5->google-auth>=2.0)                                                                                    subprocess.py:196
+             Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)                                                   subprocess.py:196
+           Collecting pycparser (from cffi>=2.0.0->cryptography>=41.0.5->google-auth>=2.0)                                                                         subprocess.py:196
+             Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)                                                                                         subprocess.py:196
+           Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth>=2.0)                                                                          subprocess.py:196
+             Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)                                                                                           subprocess.py:196
+           Collecting oauthlib>=3.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                                                   subprocess.py:196
+             Downloading oauthlib-4.0.1-py3-none-any.whl.metadata (8.6 kB)                                                                                         subprocess.py:196
+           Collecting requests>=2.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                                                   subprocess.py:196
+             Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)                                                                                       subprocess.py:196
+           Collecting charset_normalizer<4,>=2 (from requests>=2.0.0->requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                         subprocess.py:196
+             Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)                   subprocess.py:196
+           Collecting idna<4,>=2.5 (from requests>=2.0.0->requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                                     subprocess.py:196
+             Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)                                                                                             subprocess.py:196
+           Collecting urllib3<3,>=1.26 (from requests>=2.0.0->requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                                 subprocess.py:196
+             Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)                                                                                         subprocess.py:196
+           Collecting certifi>=2023.5.7 (from requests>=2.0.0->requests-oauthlib>=0.7.0->google-auth-oauthlib>=1.2)                                                subprocess.py:196
+             Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)                                                                                    subprocess.py:196
+           Downloading pyqt6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl (8.5 MB)                                                                                  subprocess.py:196
+              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.5/8.5 MB 32.3 MB/s  0:00:00                                                                               subprocess.py:196
+[15:09:49] Downloading pyqt6_qt6-6.12.1-py3-none-manylinux_2_34_x86_64.whl (88.8 MB)                                                                               subprocess.py:196
+[15:09:50]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.8/88.8 MB 45.4 MB/s  0:00:01                                                                             subprocess.py:196
+           Downloading pyqt6_sip-13.13.1-cp314-cp314-manylinux1_x86_64.manylinux_2_5_x86_64.whl (302 kB)                                                           subprocess.py:196
+[15:09:51] Downloading imap_tools-1.17.2-py3-none-any.whl (37 kB)                                                                                                  subprocess.py:196
+           Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)                                                                                                subprocess.py:196
+           Downloading google_auth-2.63.4-py3-none-any.whl (280 kB)                                                                                                subprocess.py:196
+           Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl (20 kB)                                                                                         subprocess.py:196
+           Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)                                                                           subprocess.py:196
+              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 45.4 MB/s  0:00:00                                                                               subprocess.py:196
+           Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)                                                              subprocess.py:196
+           Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)                                                                                              subprocess.py:196
+           Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)                                                                                                       subprocess.py:196
+           Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)                                                                                        subprocess.py:196
+           Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)                                                                                                    subprocess.py:196
+           Using cached requests-2.34.2-py3-none-any.whl (73 kB)                                                                                                   subprocess.py:196
+           Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)                             subprocess.py:196
+           Using cached idna-3.21-py3-none-any.whl (69 kB)                                                                                                         subprocess.py:196
+           Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)                                                                                                    subprocess.py:196
+           Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)                                                                                               subprocess.py:196
+           Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)                                                                                                   subprocess.py:196
+           Downloading pycparser-3.12-py3-none-any.whl (62 kB)                                                                                                     subprocess.py:196
+           Installing collected packages: PyQt6-Qt6, urllib3, PyQt6-sip, pycparser, pyasn1, oauthlib, imap-tools, idna, et-xmlfile, charset_normalizer, certifi,   subprocess.py:196
+           requests, PyQt6, pyasn1-modules, openpyxl, cffi, requests-oauthlib, cryptography, google-auth, google-auth-oauthlib                                                      
+[15:09:53]                                                                                                                                                         subprocess.py:196
+           Successfully installed PyQt6-6.12.1 PyQt6-Qt6-6.12.1 PyQt6-sip-13.13.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1       subprocess.py:196
+           et-xmlfile-2.0.0 google-auth-2.63.4 google-auth-oauthlib-1.5.0 idna-3.21 imap-tools-1.17.2 oauthlib-4.0.1 openpyxl-3.1.5 pyasn1-0.6.5                                    
+           pyasn1-modules-0.4.2 pycparser-3.12 requests-2.34.2 requests-oauthlib-2.0.0 urllib3-2.8.0                                                                                
+           >>> Return code: 0                                                                                                                                      subprocess.py:845
+                                                                                                                                                                   subprocess.py:845
+           Installing app requirements... done                                                                                                                         create.py:694
+                                                                                                                                                                      create.py:1045
+           [breakingdown] Installing application resources...                                                                                                         create.py:1045
+                                                                                                                                                                      create.py:1056
+           [breakingdown] Removing unneeded app content...                                                                                                            create.py:1056
+           Removing unneeded app bundle content... started                                                                                                             create.py:942
+[15:09:54] Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app/breakingdown/__pycache__                                                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/requests_oauthlib/__pycache__                                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/idna/__pycache__                                                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/__pycache__                                                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/__pycache__                                                                   create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/imap_tools/__pycache__                                                              create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/__pycache__                                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google_auth_oauthlib/__pycache__                                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1_modules/__pycache__                                                          create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cffi/__pycache__                                                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/certifi/__pycache__                                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pycparser/__pycache__                                                               create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/et_xmlfile/__pycache__                                                              create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/requests/__pycache__                                                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/urllib3/__pycache__                                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/__pycache__                                                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/__pycache__                                                                  create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/charset_normalizer/__pycache__                                                      create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/charset_normalizer/cli/__pycache__                                                  create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/codec/__pycache__                                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/compat/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/type/__pycache__                                                             create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/codec/cer/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/codec/der/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/codec/ber/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/pyasn1/codec/native/__pycache__                                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/openid/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth1/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc6749/__pycache__                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc8628/__pycache__                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc8628/clients/__pycache__                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc8628/endpoints/__pycache__                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc8628/grant_types/__pycache__                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc6749/clients/__pycache__                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc6749/endpoints/__pycache__                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth2/rfc6749/grant_types/__pycache__                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth1/rfc5849/__pycache__                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/oauth1/rfc5849/endpoints/__pycache__                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/openid/connect/__pycache__                                                 create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/openid/connect/core/__pycache__                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/openid/connect/core/endpoints/__pycache__                                  create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/oauthlib/openid/connect/core/grant_types/__pycache__                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/urllib3/contrib/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/urllib3/util/__pycache__                                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/urllib3/http2/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/urllib3/contrib/emscripten/__pycache__                                              create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/__pycache__                                                             create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/oauth2/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/compute_engine/__pycache__                                              create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/aio/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/transport/__pycache__                                                   create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/crypt/__pycache__                                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google/auth/aio/transport/__pycache__                                               create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/certifi/tests/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/google_auth_oauthlib/tool/__pycache__                                               create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/x509/__pycache__                                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/__pycache__                                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/__pycache__                                          create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/decrepit/__pycache__                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/bindings/__pycache__                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/backends/__pycache__                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/asn1/__pycache__                                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/backends/openssl/__pycache__                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/bindings/openssl/__pycache__                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/decrepit/ciphers/__pycache__                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/asymmetric/__pycache__                               create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/kdf/__pycache__                                      create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/serialization/__pycache__                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/twofactor/__pycache__                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/cryptography/hazmat/primitives/ciphers/__pycache__                                  create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/uic/__pycache__                                                               create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/lupdate/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/uic/Compiler/__pycache__                                                      create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/uic/widget-plugins/__pycache__                                                create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/PyQt6/uic/Loader/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/drawing/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/workbook/__pycache__                                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/chart/__pycache__                                                          create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/formatting/__pycache__                                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/reader/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/packaging/__pycache__                                                      create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/compat/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/writer/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/comments/__pycache__                                                       create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/utils/__pycache__                                                          create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/chartsheet/__pycache__                                                     create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/pivot/__pycache__                                                          create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/worksheet/__pycache__                                                      create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/cell/__pycache__                                                           create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/xml/__pycache__                                                            create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/formula/__pycache__                                                        create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/styles/__pycache__                                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/descriptors/__pycache__                                                    create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/openpyxl/workbook/external_link/__pycache__                                         create.py:949
+           Removing directory breakingdown-1.1.1/usr/lib/breakingdown/app_packages/requests_oauthlib/compliance_fixes/__pycache__                                      create.py:949
+           Removing unneeded app bundle content... done                                                                                                                create.py:942
+                                                                                                                                                                      create.py:1059
+           [breakingdown] Created build/breakingdown/gentoo/2                                                                                                         create.py:1059
+                                                                                                                                                                       system.py:836
+           [breakingdown] Building application...                                                                                                                      system.py:836
+           Build bootstrap binary...                                                                                                                                   system.py:838
+           Building bootstrap binary... started                                                                                                                        system.py:839
+                                                                                                                                                                   subprocess.py:845
+           >>> Running Command:                                                                                                                                    subprocess.py:845
+           >>>     make -C bootstrap install                                                                                                                       subprocess.py:845
+           >>> Working Directory:                                                                                                                                  subprocess.py:845
+           >>>     /home/matias/BreakingDown/src/build/breakingdown/gentoo/2                                                                                       subprocess.py:845
+           make: Entering directory '/home/matias/BreakingDown/src/build/breakingdown/gentoo/2/bootstrap'                                                          subprocess.py:196
+           python3.14 -c "import sys; print(f'#define PY_TAG \"{sys.version_info.major}.{sys.version_info.minor}\"')" > pyversion.h                                subprocess.py:196
+           gcc -o breakingdown main.c pyversion.h -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG               subprocess.py:196
+           -L/usr/lib64 -lpython3.14 -ldl  -lm  -fPIE                                                                                                                               
+           In file included from /usr/include/python3.14/Python.h:14,                                                                                              subprocess.py:196
+                            from main.c:9:                                                                                                                         subprocess.py:196
+           /usr/include/python3.14/pyconfig.h:2035:9: warning: ‘_POSIX_C_SOURCE’ redefined                                                                         subprocess.py:196
+            2035 | #define _POSIX_C_SOURCE 200809L                                                                                                                 subprocess.py:196
+                 |         ^~~~~~~~~~~~~~~                                                                                                                         subprocess.py:196
+           In file included from /usr/include/bits/libc-header-start.h:33,                                                                                         subprocess.py:196
+                            from /usr/include/stdio.h:28,                                                                                                          subprocess.py:196
+                            from main.c:5:                                                                                                                         subprocess.py:196
+           /usr/include/features.h:319:10: note: this is the location of the previous definition                                                                   subprocess.py:196
+             319 | # define _POSIX_C_SOURCE        202405L                                                                                                         subprocess.py:196
+                 |          ^~~~~~~~~~~~~~~                                                                                                                        subprocess.py:196
+           mkdir -p ../breakingdown-1.1.1/usr/bin                                                                                                                  subprocess.py:196
+           cp breakingdown ../breakingdown-1.1.1/usr/bin                                                                                                           subprocess.py:196
+           make: Leaving directory '/home/matias/BreakingDown/src/build/breakingdown/gentoo/2/bootstrap'                                                           subprocess.py:196
+           >>> Return code: 0                                                                                                                                      subprocess.py:845
+                                                                                                                                                                   subprocess.py:845
+           Building bootstrap binary... done                                                                                                                           system.py:839
+           Installing license... started                                                                                                                               system.py:869
+           Installing license... done                                                                                                                                  system.py:869
+           Installing changelog... started                                                                                                                             system.py:887
+           Installing changelog... done                                                                                                                                system.py:887
+           Installing man page... started                                                                                                                              system.py:917
+           Installing man page... done                                                                                                                                 system.py:917
+           Update file permissions...                                                                                                                                  system.py:940
+           Updating file permissions... started                                                                                                                        system.py:941
+           Updating file permissions... done                                                                                                                           system.py:941
+           Stripping binary... started                                                                                                                                 system.py:961
+                                                                                                                                                                   subprocess.py:845
+           >>> Running Command:                                                                                                                                    subprocess.py:845
+           >>>     strip /home/matias/BreakingDown/src/build/breakingdown/gentoo/2/breakingdown-1.1.1/usr/bin/breakingdown                                         subprocess.py:845
+           >>> Working Directory:                                                                                                                                  subprocess.py:845
+           >>>     /home/matias/BreakingDown/src                                                                                                                   subprocess.py:845
+           >>> Return code: 0                                                                                                                                      subprocess.py:845
+                                                                                                                                                                   subprocess.py:845
+           Stripping binary... done                                                                                                                                    system.py:961
+                                                                                                                                                                        build.py:109
+           [breakingdown] Built build/breakingdown/gentoo/2/breakingdown-1.1.1/usr/bin/breakingdown                                                                     build.py:109
+                                                                                                                                                                      __main__.py:42
+           Briefcase doesn't know the system packaging format for gentoo. You may be able to build a package by manually specifying a format with                     __main__.py:43
+           -p/--packaging-format                                                                                                                                                    
+           Saving log... started                                                                                                                                      console.py:566
+
+Main thread traceback:
+╭─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ────────────────────────────────────────────────────────────────────────╮
+│ /home/matias/BreakingDown/.bees/lib/python3.14/site-packages/briefcase/__main__.py:27 in main                                                                                    │
+│                                                                                                                                                                                  │
+│   24 │   │   │   Path.cwd() / "pyproject.toml",                                                                                                                                  │
+│   25 │   │   │   overrides=overrides,                                                                                                                                            │
+│   26 │   │   )                                                                                                                                                                   │
+│ ❱ 27 │   │   command(**options)                                                                                                                                                  │
+│   28 │   except HelpText as e:                                                                                                                                                   │
+│   29 │   │   console.info()                                                                                                                                                      │
+│   30 │   │   console.info(str(e))                                                                                                                                                │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────────────────────────────────────────────── locals ───────────────────────────────────────────────────────────────────────────────────╮ │
+│ │       command = <briefcase.platforms.linux.system.LinuxSystemPackageCommand object at 0x7f37b7f9c2f0>                                                                        │ │
+│ │       console = <briefcase.console.Console object at 0x7f37b806aba0>                                                                                                         │ │
+│ │             e = BriefcaseCommandError("Briefcase doesn't know the system packaging format for gentoo. You may be able to build a package by manually specifying a format     │ │
+│ │                 with -p/--packaging-format")                                                                                                                                 │ │
+│ │ extra_cmdline = []                                                                                                                                                           │ │
+│ │       options = {'update': False, 'packaging_format': 'system', 'adhoc_sign': False, 'identity': None}                                                                       │ │
+│ │     overrides = {}                                                                                                                                                           │ │
+│ │        result = 200                                                                                                                                                          │ │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/.bees/lib/python3.14/site-packages/briefcase/commands/package.py:225 in __call__                                                                       │
+│                                                                                                                                                                                  │
+│   222 │   │                                                                                                                                                                      │
+│   223 │   │   state = None                                                                                                                                                       │
+│   224 │   │   for _, app_obj in sorted(finalized_apps.items()):                                                                                                                  │
+│ ❱ 225 │   │   │   state = self._package_app(                                                                                                                                     │
+│   226 │   │   │   │   app_obj,                                                                                                                                                   │
+│   227 │   │   │   │   update=update,                                                                                                                                             │
+│   228 │   │   │   │   **full_options(state, options),                                                                                                                            │
+│                                                                                                                                                                                  │
+│ ╭──────────────────────────────────────────────── locals ─────────────────────────────────────────────────╮                                                                      │
+│ │               _ = 'breakingdown'                                                                        │                                                                      │
+│ │             app = None                                                                                  │                                                                      │
+│ │        app_name = None                                                                                  │                                                                      │
+│ │         app_obj = <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>                           │                                                                      │
+│ │ apps_to_package = {'breakingdown': <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>}         │                                                                      │
+│ │  finalized_apps = {'breakingdown': <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>}         │                                                                      │
+│ │         options = {'packaging_format': 'system', 'adhoc_sign': False, 'identity': None}                 │                                                                      │
+│ │            self = <briefcase.platforms.linux.system.LinuxSystemPackageCommand object at 0x7f37b7f9c2f0> │                                                                      │
+│ │           state = None                                                                                  │                                                                      │
+│ │          update = False                                                                                 │                                                                      │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                      │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/.bees/lib/python3.14/site-packages/briefcase/commands/package.py:161 in _package_app                                                                   │
+│                                                                                                                                                                                  │
+│   158 │   │   if resume:                                                                                                                                                         │
+│   159 │   │   │   self.verify_resume_app(app, **options)                                                                                                                         │
+│   160 │   │   else:                                                                                                                                                              │
+│ ❱ 161 │   │   │   self.verify_app(app)                                                                                                                                           │
+│   162 │   │   │   self.clean_dist_folder(app, **options)                                                                                                                         │
+│   163 │   │                                                                                                                                                                      │
+│   164 │   │   # Package the app                                                                                                                                                  │
+│                                                                                                                                                                                  │
+│ ╭───────────────────────────────────────────────── locals ─────────────────────────────────────────────────╮                                                                     │
+│ │              app = <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>                           │                                                                     │
+│ │      needs_build = True                                                                                  │                                                                     │
+│ │     needs_create = True                                                                                  │                                                                     │
+│ │          options = {'adhoc_sign': False, 'identity': None}                                               │                                                                     │
+│ │ packaging_format = 'system'                                                                              │                                                                     │
+│ │         recreate = False                                                                                 │                                                                     │
+│ │           resume = False                                                                                 │                                                                     │
+│ │             self = <briefcase.platforms.linux.system.LinuxSystemPackageCommand object at 0x7f37b7f9c2f0> │                                                                     │
+│ │            state = None                                                                                  │                                                                     │
+│ │           update = False                                                                                 │                                                                     │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                     │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/.bees/lib/python3.14/site-packages/briefcase/commands/base.py:924 in verify_app                                                                        │
+│                                                                                                                                                                                  │
+│    921 │   │   :param app: app configuration                                                                                                                                     │
+│    922 │   │   """                                                                                                                                                               │
+│    923 │   │   self.verify_app_template(app)                                                                                                                                     │
+│ ❱  924 │   │   self.verify_app_tools(app)                                                                                                                                        │
+│    925 │   │   self.verify_required_python(app)                                                                                                                                  │
+│    926 │                                                                                                                                                                         │
+│    927 │   def verify_app_tools(self, app: FinalizedAppConfig):                                                                                                                  │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────── locals ───────────────────────────────────────────╮                                                                                 │
+│ │  app = <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>                           │                                                                                 │
+│ │ self = <briefcase.platforms.linux.system.LinuxSystemPackageCommand object at 0x7f37b7f9c2f0> │                                                                                 │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯                                                                                 │
+│                                                                                                                                                                                  │
+│ /home/matias/BreakingDown/.bees/lib/python3.14/site-packages/briefcase/platforms/linux/system.py:1335 in verify_app_tools                                                        │
+│                                                                                                                                                                                  │
+│   1332 │   │   │   }.get(app.target_vendor_base)                                                                                                                                 │
+│   1333 │   │                                                                                                                                                                     │
+│   1334 │   │   if app.packaging_format is None:                                                                                                                                  │
+│ ❱ 1335 │   │   │   raise BriefcaseCommandError(                                                                                                                                  │
+│   1336 │   │   │   │   "Briefcase doesn't know the system packaging format for "                                                                                                 │
+│   1337 │   │   │   │   f"{app.target_vendor}. You may be able to build a package "                                                                                               │
+│   1338 │   │   │   │   "by manually specifying a format with -p/--packaging-format"                                                                                              │
+│                                                                                                                                                                                  │
+│ ╭─────────────────────────────────────────── locals ───────────────────────────────────────────╮                                                                                 │
+│ │  app = <com.breakingdown.breakingdown v1.1.1 LinuxSystemAppConfig>                           │                                                                                 │
+│ │ self = <briefcase.platforms.linux.system.LinuxSystemPackageCommand object at 0x7f37b7f9c2f0> │                                                                                 │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+BriefcaseCommandError: Briefcase doesn't know the system packaging format for gentoo. You may be able to build a package by manually specifying a format with -p/--packaging-format
