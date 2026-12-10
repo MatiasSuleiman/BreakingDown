@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 )
 
 try:
+    from src.exception_hook import guarded_qt_callback
     from src.mostrador_de_condiciones import Mostrador_de_condiciones
     from src.mostrador_de_mails import Mostrador_de_mails_buscados, Mostrador_de_mails_del_break
     from src.breakingdown_status import BreakdownStatusSaver, mail_to_record, record_to_mail
@@ -33,6 +34,7 @@ try:
         reducir_zoom_de_fuente,
     )
 except ModuleNotFoundError:
+    from exception_hook import guarded_qt_callback
     from mostrador_de_condiciones import Mostrador_de_condiciones
     from mostrador_de_mails import Mostrador_de_mails_buscados, Mostrador_de_mails_del_break
     from breakingdown_status import BreakdownStatusSaver, mail_to_record, record_to_mail
@@ -185,9 +187,9 @@ class Gui:
         self.boton_de_filtros = QPushButton(self.slot_de_filtros)
         aplicar_rol_de_boton(self.boton_de_filtros, "filterToggle")
         self.boton_de_filtros.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-        self.boton_de_filtros.clicked.connect(
+        self.boton_de_filtros.clicked.connect(guarded_qt_callback(
             lambda: self.alternar_filtros(self.boton_de_filtros.text())
-        )
+        ))
         self.boton_de_filtros.setText(self.TEXTO_BOTON_FILTROS_COLAPSADO)
         fila_encabezado_de_filtros.addWidget(self.boton_de_filtros, 0, Qt.AlignmentFlag.AlignLeft)
         fila_encabezado_de_filtros.addStretch()
@@ -229,13 +231,13 @@ class Gui:
 
         self.boton_de_busqueda = QPushButton("Buscar", self.panel_de_controles)
         aplicar_rol_de_boton(self.boton_de_busqueda, "primary")
-        self.boton_de_busqueda.clicked.connect(self.buscar)
+        self.boton_de_busqueda.clicked.connect(guarded_qt_callback(self.buscar))
         self.boton_de_busqueda.setMinimumWidth(96)
         fila_de_busqueda.addWidget(self.boton_de_busqueda)
 
         self.barra_de_busqueda = QLineEdit(self.panel_de_controles)
         self.barra_de_busqueda.setPlaceholderText("Buscar por asunto o cuerpo")
-        self.barra_de_busqueda.returnPressed.connect(self.buscar)
+        self.barra_de_busqueda.returnPressed.connect(guarded_qt_callback(self.buscar))
         fila_de_busqueda.addWidget(self.barra_de_busqueda, 1)
 
         self.grupo_de_modo_de_busqueda = QButtonGroup(self.panel_de_controles)
@@ -246,21 +248,21 @@ class Gui:
         self.boton_de_recibidos.setCheckable(True)
         self.boton_de_recibidos.setChecked(True)
         self.grupo_de_modo_de_busqueda.addButton(self.boton_de_recibidos)
-        self.boton_de_recibidos.clicked.connect(self.seleccionar_recibidos)
+        self.boton_de_recibidos.clicked.connect(guarded_qt_callback(self.seleccionar_recibidos))
         fila_de_modos_de_busqueda.addWidget(self.boton_de_recibidos)
 
         self.boton_de_enviados = QPushButton("Enviados", self.panel_de_controles)
         aplicar_rol_de_boton(self.boton_de_enviados, "toggle")
         self.boton_de_enviados.setCheckable(True)
         self.grupo_de_modo_de_busqueda.addButton(self.boton_de_enviados)
-        self.boton_de_enviados.clicked.connect(self.seleccionar_enviados)
+        self.boton_de_enviados.clicked.connect(guarded_qt_callback(self.seleccionar_enviados))
         fila_de_modos_de_busqueda.addWidget(self.boton_de_enviados)
 
         self.boton_de_todos = QPushButton("Todos", self.panel_de_controles)
         aplicar_rol_de_boton(self.boton_de_todos, "toggle")
         self.boton_de_todos.setCheckable(True)
         self.grupo_de_modo_de_busqueda.addButton(self.boton_de_todos)
-        self.boton_de_todos.clicked.connect(self.seleccionar_todos)
+        self.boton_de_todos.clicked.connect(guarded_qt_callback(self.seleccionar_todos))
         fila_de_modos_de_busqueda.addWidget(self.boton_de_todos)
         fila_de_modos_de_busqueda.addStretch()
 
@@ -277,7 +279,7 @@ class Gui:
             self.TEXTO_ORDEN_MENOS_RECIENTES,
             self.ordenar_mails_por_menos_recientes,
         )
-        self.selector_de_orden.activated.connect(self.cambiar_orden_de_mails)
+        self.selector_de_orden.activated.connect(guarded_qt_callback(self.cambiar_orden_de_mails))
         fila_de_modos_de_busqueda.addWidget(self.selector_de_orden)
 
         self.indicador_de_busqueda = QLabel("", self.panel_de_controles)
@@ -301,19 +303,19 @@ class Gui:
         for porcentaje in (50, 100, 150, 200, 250):
             self.selector_de_zoom.addItem(f"{porcentaje}%", porcentaje / 100)
         self.selector_de_zoom.setCurrentIndex(0)
-        self.selector_de_zoom.activated.connect(self.cambiar_zoom_desde_selector)
+        self.selector_de_zoom.activated.connect(guarded_qt_callback(self.cambiar_zoom_desde_selector))
         fila_de_zoom.addWidget(self.selector_de_zoom)
 
         self.boton_de_reducir_zoom = QPushButton("-", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_reducir_zoom, "secondary")
         self.boton_de_reducir_zoom.setFixedWidth(36)
-        self.boton_de_reducir_zoom.clicked.connect(self.reducir_zoom)
+        self.boton_de_reducir_zoom.clicked.connect(guarded_qt_callback(self.reducir_zoom))
         fila_de_zoom.addWidget(self.boton_de_reducir_zoom)
 
         self.boton_de_aumentar_zoom = QPushButton("+", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_aumentar_zoom, "secondary")
         self.boton_de_aumentar_zoom.setFixedWidth(36)
-        self.boton_de_aumentar_zoom.clicked.connect(self.aumentar_zoom)
+        self.boton_de_aumentar_zoom.clicked.connect(guarded_qt_callback(self.aumentar_zoom))
         fila_de_zoom.addWidget(self.boton_de_aumentar_zoom)
 
         fila_mostradores = QHBoxLayout()
@@ -336,7 +338,7 @@ class Gui:
             self.barra_de_acciones_de_encontrados,
         )
         aplicar_rol_de_boton(self.boton_de_agregar_todos, "primary")
-        self.boton_de_agregar_todos.clicked.connect(self.agregar_todos_los_mails)
+        self.boton_de_agregar_todos.clicked.connect(guarded_qt_callback(self.agregar_todos_los_mails))
         fila_de_acciones_de_encontrados.addWidget(self.boton_de_agregar_todos)
         fila_de_acciones_de_encontrados.addStretch()
         self.barra_de_acciones_de_encontrados.hide()
@@ -351,22 +353,22 @@ class Gui:
 
         self.boton_de_volver_al_login = QPushButton("Volver al login", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_volver_al_login, "secondary")
-        self.boton_de_volver_al_login.clicked.connect(self.volver_al_login)
+        self.boton_de_volver_al_login.clicked.connect(guarded_qt_callback(self.volver_al_login))
         fila_inferior.addWidget(self.boton_de_volver_al_login)
         fila_inferior.addStretch()
 
         self.boton_de_crear_break = QPushButton("Crear Breakdown", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_crear_break, "primary")
-        self.boton_de_crear_break.clicked.connect(self.crear_breakdown)
+        self.boton_de_crear_break.clicked.connect(guarded_qt_callback(self.crear_breakdown))
         fila_inferior.addWidget(self.boton_de_crear_break)
 
         self.boton_de_guardar_break = QPushButton("Guardar Breakdown", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_guardar_break, "secondary")
-        self.boton_de_guardar_break.clicked.connect(self.guardar_breakdown_json)
+        self.boton_de_guardar_break.clicked.connect(guarded_qt_callback(self.guardar_breakdown_json))
         fila_inferior.addWidget(self.boton_de_guardar_break)
         self.boton_de_cargar_break = QPushButton("Cargar Breakdown", self.area_de_contenido)
         aplicar_rol_de_boton(self.boton_de_cargar_break, "secondary")
-        self.boton_de_cargar_break.clicked.connect(self.cargar_breakdown_json)
+        self.boton_de_cargar_break.clicked.connect(guarded_qt_callback(self.cargar_breakdown_json))
         fila_inferior.addWidget(self.boton_de_cargar_break)
 
         self.mostrador_de_mails_del_break.mostrar(self.sistema.mails_del_breakdown)
@@ -469,15 +471,15 @@ class Gui:
         self.hilos_de_busqueda[tipo] = hilo
         self.busquedas_activas.add(tipo)
 
-        batcher.senales.lote_listo.connect(receptor_de_lotes, Qt.ConnectionType.QueuedConnection)
+        batcher.senales.lote_listo.connect(guarded_qt_callback(receptor_de_lotes), Qt.ConnectionType.QueuedConnection)
         batcher.senales.error.connect(
-            self.al_error_en_busqueda, Qt.ConnectionType.QueuedConnection
+            guarded_qt_callback(self.al_error_en_busqueda), Qt.ConnectionType.QueuedConnection
         )
         batcher.senales.finalizado.connect(
-            lambda tipo=tipo: self.al_finalizar_busqueda_de(tipo),
+            guarded_qt_callback(lambda tipo=tipo: self.al_finalizar_busqueda_de(tipo)),
             Qt.ConnectionType.QueuedConnection,
         )
-        hilo.finished.connect(lambda tipo=tipo: self.limpiar_estado_de_busqueda(tipo))
+        hilo.finished.connect(guarded_qt_callback(lambda tipo=tipo: self.limpiar_estado_de_busqueda(tipo)))
         hilo.start()
 
     def al_recibir_lote_de_asunto(self, mails):
@@ -495,7 +497,7 @@ class Gui:
             return
 
         self.procesamiento_de_lotes_programado = True
-        QTimer.singleShot(0, self.procesar_lotes_pendientes)
+        QTimer.singleShot(0, guarded_qt_callback(self.procesar_lotes_pendientes))
 
     def encolar_lote_de_busqueda_de_cuerpo(self, mails):
         if not mails:
@@ -505,12 +507,12 @@ class Gui:
             return
 
         self.procesamiento_de_lotes_programado = True
-        QTimer.singleShot(0, self.procesar_lotes_pendientes)
+        QTimer.singleShot(0, guarded_qt_callback(self.procesar_lotes_pendientes))
 
 
     def procesar_lotes_pendientes(self):
         if self.procesando_lotes:
-            QTimer.singleShot(0, self.procesar_lotes_pendientes)
+            QTimer.singleShot(0, guarded_qt_callback(self.procesar_lotes_pendientes))
             return
 
         lotes_por_asunto = self.lotes_pendientes_por_asunto
@@ -544,7 +546,7 @@ class Gui:
 
         if self.lotes_pendientes_por_asunto or self.lotes_pendientes_por_cuerpo:
             self.procesamiento_de_lotes_programado = True
-            QTimer.singleShot(0, self.procesar_lotes_pendientes)
+            QTimer.singleShot(0, guarded_qt_callback(self.procesar_lotes_pendientes))
             return
 
         self.finalizar_busqueda_si_corresponde()
@@ -737,7 +739,7 @@ class Gui:
 
     def programar_pregunta_de_recuperacion(self):
         if self.recovery_pending:
-            QTimer.singleShot(0, self.preguntar_recuperacion)
+            QTimer.singleShot(0, guarded_qt_callback(self.preguntar_recuperacion))
 
     def preguntar_recuperacion(self):
         if QMessageBox.question(self.ventana, "Recuperar Breakdown",

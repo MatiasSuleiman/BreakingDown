@@ -2,12 +2,12 @@ import sys
 from PyQt6.QtWidgets import QApplication
 
 try:
-    from src.exception_hook import ExceptionHook
+    from src.exception_hook import ExceptionHook, guarded_qt_callback
     from src.gui import Gui
     from src.ventana_de_login import Ventana_de_login
     from src.breakingdown_status import RunningMarker
 except ModuleNotFoundError:
-    from exception_hook import ExceptionHook
+    from exception_hook import ExceptionHook, guarded_qt_callback
     from gui import Gui
     from ventana_de_login import Ventana_de_login
     from breakingdown_status import RunningMarker
@@ -20,7 +20,9 @@ class Controlador_de_aplicacion:
 
     def mostrar_login(self):
         self.interfaz_principal = Ventana_de_login()
-        self.interfaz_principal.senal_de_login_exitoso.connect(self.al_iniciar_sesion_exitoso)
+        self.interfaz_principal.senal_de_login_exitoso.connect(
+            guarded_qt_callback(self.al_iniciar_sesion_exitoso)
+        )
         self.interfaz_principal.ventana.show()
 
     def al_iniciar_sesion_exitoso(self, sistema):
@@ -44,7 +46,7 @@ def main():
     aplicacion.exception_hook.install()
     marker = RunningMarker()
     recovery_pending = marker.start()
-    aplicacion.aboutToQuit.connect(marker.stop)
+    aplicacion.aboutToQuit.connect(guarded_qt_callback(marker.stop))
     controlador_de_aplicacion = Controlador_de_aplicacion(recovery_pending)
     sys.exit(aplicacion.exec())
 

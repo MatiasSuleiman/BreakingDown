@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 )
 
 try:
+    from src.exception_hook import guarded_qt_callback
     from src.errores import CredencialesInvalidasError
     from src.google_oauth import cargar_sesion_guardada as cargar_sesion_google_guardada
     from src.google_oauth import iniciar_sesion as iniciar_sesion_google
@@ -20,6 +21,7 @@ try:
     from src.buscador_adapter import Buscador_adapter
     from src.ui_theme import aplicar_rol_de_boton, aplicar_tema_compartido
 except ModuleNotFoundError:
+    from exception_hook import guarded_qt_callback
     from errores import CredencialesInvalidasError
     from google_oauth import cargar_sesion_guardada as cargar_sesion_google_guardada
     from google_oauth import iniciar_sesion as iniciar_sesion_google
@@ -103,13 +105,13 @@ class Ventana_de_login(QObject):
 
         self.boton_de_login = QPushButton("Entrar", panel_de_login)
         aplicar_rol_de_boton(self.boton_de_login, "primary")
-        self.boton_de_login.clicked.connect(self.iniciar_sesion)
+        self.boton_de_login.clicked.connect(guarded_qt_callback(self.iniciar_sesion))
         fila_botones.addStretch()
         fila_botones.addWidget(self.boton_de_login)
 
         self.boton_de_login_google = QPushButton("Entrar con Google", panel_de_login)
         aplicar_rol_de_boton(self.boton_de_login_google, "secondary")
-        self.boton_de_login_google.clicked.connect(self.iniciar_sesion_con_google)
+        self.boton_de_login_google.clicked.connect(guarded_qt_callback(self.iniciar_sesion_con_google))
         fila_botones.addWidget(self.boton_de_login_google)
 
         self.indicador_de_google = QLabel("", panel_de_login)
@@ -118,8 +120,8 @@ class Ventana_de_login(QObject):
         self.indicador_de_google.hide()
         layout_panel.addWidget(self.indicador_de_google)
 
-        self.barra_de_correo.returnPressed.connect(self.iniciar_sesion)
-        self.barra_de_contrasena.returnPressed.connect(self.iniciar_sesion)
+        self.barra_de_correo.returnPressed.connect(guarded_qt_callback(self.iniciar_sesion))
+        self.barra_de_contrasena.returnPressed.connect(guarded_qt_callback(self.iniciar_sesion))
         self.hilo_de_google = None
         self.trabajador_de_google = None
 
@@ -142,11 +144,14 @@ class Ventana_de_login(QObject):
         trabajador = Trabajador_de_google(funcion)
         trabajador.moveToThread(hilo)
 
-        hilo.started.connect(trabajador.ejecutar)
-        trabajador.exito.connect(al_exito)
-        trabajador.error.connect(al_error)
+        hilo.started.connect(guarded_qt_callback(trabajador.ejecutar))
+        trabajador.exito.connect(guarded_qt_callback(al_exito), Qt.ConnectionType.QueuedConnection)
+        trabajador.error.connect(guarded_qt_callback(al_error), Qt.ConnectionType.QueuedConnection)
         trabajador.terminado.connect(hilo.quit)
-        trabajador.terminado.connect(lambda: self.limpiar_tarea_google(hilo, trabajador))
+        trabajador.terminado.connect(
+            guarded_qt_callback(lambda: self.limpiar_tarea_google(hilo, trabajador)),
+            Qt.ConnectionType.QueuedConnection,
+        )
         hilo.finished.connect(hilo.deleteLater)
         hilo.start()
 
@@ -202,7 +207,7 @@ class Ventana_de_login(QObject):
         )
 
     def al_cargar_sesion_google_guardada(self, sesion_google):
-        QTimer.singleShot(0, lambda: self.resolver_sesion_google_guardada(sesion_google))
+        QTimer.singleShot(0, guarded_qt_callback(lambda: self.resolver_sesion_google_guardada(sesion_google)))
 
     def resolver_sesion_google_guardada(self, sesion_google):
         if sesion_google is None:
@@ -218,7 +223,7 @@ class Ventana_de_login(QObject):
             return
 
     def al_error_al_cargar_sesion_google_guardada(self, error):
-        QTimer.singleShot(0, lambda: self.resolver_error_al_cargar_sesion_google_guardada(error))
+        QTimer.singleShot(0, guarded_qt_callback(lambda: self.resolver_error_al_cargar_sesion_google_guardada(error)))
 
     def resolver_error_al_cargar_sesion_google_guardada(self, error):
         decision = self.preguntar_como_recuperar_oauth_de_google(
@@ -248,16 +253,16 @@ class Ventana_de_login(QObject):
         )
 
     def al_iniciar_oauth_google_exitoso(self, sesion_google):
-        QTimer.singleShot(0, lambda: self.iniciar_login_imap_google(sesion_google))
+        QTimer.singleShot(0, guarded_qt_callback(lambda: self.iniciar_login_imap_google(sesion_google)))
 
     def al_error_al_iniciar_oauth_google(self, error, forzar_nueva, seleccionar_cuenta):
         QTimer.singleShot(
             0,
-            lambda: self.resolver_error_al_iniciar_oauth_google(
+            guarded_qt_callback(lambda: self.resolver_error_al_iniciar_oauth_google(
                 error,
                 forzar_nueva=forzar_nueva,
                 seleccionar_cuenta=seleccionar_cuenta,
-            ),
+            )),
         )
 
     def resolver_error_al_iniciar_oauth_google(self, error, forzar_nueva, seleccionar_cuenta):
@@ -287,7 +292,7 @@ class Ventana_de_login(QObject):
         return sesion_google, sistema
 
     def al_iniciar_login_imap_google_exitoso(self, resultado):
-        QTimer.singleShot(0, lambda: self.finalizar_login_google(resultado))
+        QTimer.singleShot(0, guarded_qt_callback(lambda: self.finalizar_login_google(resultado)))
 
     def finalizar_login_google(self, resultado):
         sesion_google, sistema = resultado
@@ -295,7 +300,7 @@ class Ventana_de_login(QObject):
         self.senal_de_login_exitoso.emit(sistema)
 
     def al_error_al_iniciar_login_imap_google(self, error, sesion_google):
-        QTimer.singleShot(0, lambda: self.resolver_error_al_iniciar_login_imap_google(error, sesion_google))
+        QTimer.singleShot(0, guarded_qt_callback(lambda: self.resolver_error_al_iniciar_login_imap_google(error, sesion_google)))
 
     def resolver_error_al_iniciar_login_imap_google(self, error, sesion_google):
         decision = self.preguntar_como_recuperar_oauth_de_google(

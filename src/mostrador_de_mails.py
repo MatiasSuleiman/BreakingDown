@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
 )
 
 try:
+    from src.exception_hook import guarded_qt_callback
     from src.buscador_adapter import normalizar_datetime_naive
     from src.ui_theme import (
         aplicar_rol_de_boton,
@@ -23,6 +24,7 @@ try:
         posicionar_ventana_en_mitad_derecha,
     )
 except ModuleNotFoundError:
+    from exception_hook import guarded_qt_callback
     from buscador_adapter import normalizar_datetime_naive
     from ui_theme import (
         aplicar_rol_de_boton,
@@ -154,12 +156,12 @@ class Mostrador_de_mails:
         lector_de_texto = QTextEdit(ventana_de_descripcion)
         lector_de_texto.setObjectName("descriptionEditor")
         lector_de_texto.setPlainText(self.user_interface.ver_descripcion_de(mail))
-        lector_de_texto.textChanged.connect(
+        lector_de_texto.textChanged.connect(guarded_qt_callback(
             lambda mail=mail, lector=lector_de_texto: self.user_interface.cambiar_descripcion_de(
                 mail,
                 lector.toPlainText(),
             )
-        )
+        ))
         layout.addWidget(lector_de_texto)
 
         posicionar_ventana_en_mitad_derecha(ventana_de_descripcion)
@@ -175,12 +177,12 @@ class Mostrador_de_mails:
         barra_de_minutos.setAlignment(Qt.AlignmentFlag.AlignRight)
         barra_de_minutos.setValidator(QIntValidator(0, 9999, barra_de_minutos))
         barra_de_minutos.setText(str(self.user_interface.ver_minutos_de(mail)))
-        barra_de_minutos.textChanged.connect(
+        barra_de_minutos.textChanged.connect(guarded_qt_callback(
             lambda texto, mail=mail: self.user_interface.cambiar_minutos_de(
                 mail,
                 int(texto) if texto else 0,
             )
-        )
+        ))
         return barra_de_minutos
 
     def agregar_mail_por_asunto(self, mail):
@@ -275,12 +277,12 @@ class Mostrador_de_mails_buscados(Mostrador_de_mails):
 
         boton_de_visualizacion = QPushButton(text="Ver", parent=frame)
         aplicar_rol_de_boton(boton_de_visualizacion, "secondary")
-        boton_de_visualizacion.clicked.connect(partial(self.user_interface.ver_mail, mail))
+        boton_de_visualizacion.clicked.connect(guarded_qt_callback(partial(self.user_interface.ver_mail, mail)))
         layout_de_botones.addWidget(boton_de_visualizacion)
 
         boton_de_agregar = QPushButton(text="+", parent=frame)
         aplicar_rol_de_boton(boton_de_agregar, "primary")
-        boton_de_agregar.clicked.connect(partial(self.user_interface.agregar_mail, mail))
+        boton_de_agregar.clicked.connect(guarded_qt_callback(partial(self.user_interface.agregar_mail, mail)))
         layout_de_botones.addWidget(boton_de_agregar)
         layout_de_botones.addStretch()
         layout_del_frame.addLayout(layout_de_botones)
@@ -301,14 +303,14 @@ class Mostrador_de_mails_del_break(Mostrador_de_mails):
 
         boton_de_visualizacion = QPushButton(text="Ver", parent=frame)
         aplicar_rol_de_boton(boton_de_visualizacion, "secondary")
-        boton_de_visualizacion.clicked.connect(partial(self.user_interface.ver_mail, mail))
+        boton_de_visualizacion.clicked.connect(guarded_qt_callback(partial(self.user_interface.ver_mail, mail)))
         layout_de_botones.addWidget(boton_de_visualizacion)
 
         boton_de_agregar_descripcion = QPushButton(text="Description", parent=frame)
         aplicar_rol_de_boton(boton_de_agregar_descripcion, "secondary")
-        boton_de_agregar_descripcion.clicked.connect(
+        boton_de_agregar_descripcion.clicked.connect(guarded_qt_callback(
             lambda _, mail=mail: self.cambiar_descripcion_de(mail)
-        )
+        ))
         layout_de_botones.addWidget(boton_de_agregar_descripcion)
 
         layout_de_botones.addWidget(QLabel("Minutes:", frame))
@@ -316,7 +318,7 @@ class Mostrador_de_mails_del_break(Mostrador_de_mails):
 
         boton_de_quitar = QPushButton(text="x", parent=frame)
         aplicar_rol_de_boton(boton_de_quitar, "danger")
-        boton_de_quitar.clicked.connect(partial(self.user_interface.quitar_mail, mail))
+        boton_de_quitar.clicked.connect(guarded_qt_callback(partial(self.user_interface.quitar_mail, mail)))
         layout_de_botones.addWidget(boton_de_quitar)
         layout_de_botones.addStretch()
         layout_del_frame.addLayout(layout_de_botones)

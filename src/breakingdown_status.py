@@ -36,11 +36,18 @@ def record_to_mail(record):
         date = datetime.fromisoformat(record.get("date", ""))
     except (TypeError, ValueError):
         date = datetime.min
-    return SimpleNamespace(
+    return _RestoredMail(
         uid=record.get("uid", ""), subject=record.get("subject", ""),
         text=record.get("body", ""), from_=record.get("sender", ""),
         to=record.get("recipients", []), date=date,
     )
+
+
+class _RestoredMail(SimpleNamespace):
+    """A restored mail must be usable as a key in System_Facade dictionaries."""
+
+    __eq__ = object.__eq__
+    __hash__ = object.__hash__
 
 
 class BreakdownStatusSaver:

@@ -2,6 +2,11 @@ from datetime import datetime
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QGroupBox, QGridLayout, QLabel, QLineEdit, QSizePolicy
 
+try:
+    from src.exception_hook import guarded_qt_callback
+except ModuleNotFoundError:
+    from exception_hook import guarded_qt_callback
+
 
 class Barra_de_fecha(QLineEdit):
     def __init__(self, *args, **kwargs):
@@ -10,6 +15,7 @@ class Barra_de_fecha(QLineEdit):
         font.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2.0)
         self.setFont(font)
 
+    @guarded_qt_callback
     def mousePressEvent(self, event):
         super().mousePressEvent(event)
         posicion = self.cursorPositionAt(event.position().toPoint())
